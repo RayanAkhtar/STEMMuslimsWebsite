@@ -66,6 +66,18 @@ export default function OutreachAndWellbeing() {
               everyone. Our O&W programmes facilitate this, focusing on student
               welfare and also giving back to the wider community.
             </p>
+            <a
+              href="https://linktr.ee/STEM_Muslims_Outreach"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.linktreePlate}
+            >
+              <span className={styles.linktreeIcon}>
+                {/* decorative: the visible label carries the meaning */}
+                <img src="/home/linktree-logo.svg" alt="" />
+              </span>
+              <span className={styles.linktreeLabel}>Linktree</span>
+            </a>
           </div>
           <div className={styles.pageIntroImage} />
         </div>

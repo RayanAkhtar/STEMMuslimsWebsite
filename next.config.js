@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // bundling node-ical breaks its BigInt use during the build
+  serverExternalPackages: ['node-ical'],
   async redirects() {
     return [
       {
@@ -42,9 +44,6 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     formats: ['image/webp', 'image/avif'],
     minimumCacheTTL: 60,
-  },
-  sassOptions: {
-    includePaths: ['./src/styles'],
   },
   // Your other configurations...
 };

@@ -10,8 +10,9 @@ export function generateStaticParams() {
     return PREVIOUS_YEARS.map(({ slug }) => ({ year: slug }));
 }
 
-export default function PreviousCommitteePage({ params }: { params: { year: string } }) {
-    const year = PREVIOUS_YEARS.find(y => y.slug === params.year);
+export default async function PreviousCommitteePage({ params }: { params: Promise<{ year: string }> }) {
+    const { year: slug } = await params;
+    const year = PREVIOUS_YEARS.find(y => y.slug === slug);
     if (!year) notFound();
     return <CommitteeView label={year.label} data={year.data} years={YEAR_LINKS} />;
 }

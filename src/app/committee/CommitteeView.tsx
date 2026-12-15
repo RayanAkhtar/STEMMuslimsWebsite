@@ -14,6 +14,7 @@ interface HeadMemberProps {
     course: string;
     email: string;
     linkedin: string;
+    showContact: boolean;
 }
 
 interface MailButtonProps {
@@ -287,6 +288,8 @@ const CommitteeView: React.FC<CommitteeViewProps> = ({ label, data, years }) => 
                                                     year={details.year}
                                                     email={details.email}
                                                     linkedin={details.LinkedIn}
+                                                    // 2024-25 contacts stay in the data but aren't shown
+                                                    showContact={!is2024}
                                                 />
                                             ))}
                                         </div>
@@ -310,7 +313,7 @@ const getInitials = (name: string) =>
         .join('')
         .toUpperCase();
 
-const MemberCard: React.FC<HeadMemberProps> = ({ name, role, year, course, email, linkedin }) => {
+const MemberCard: React.FC<HeadMemberProps> = ({ name, role, year, course, email, linkedin, showContact }) => {
     const meta = [year ? `${year} Year` : '', course].filter(Boolean).join(' ');
     return (
         <div className={styles.member}>
@@ -319,7 +322,7 @@ const MemberCard: React.FC<HeadMemberProps> = ({ name, role, year, course, email
                 <p className={styles.member_name}>{name}</p>
                 <p className={styles.member_role}>{role}</p>
                 {meta && <p className={styles.member_meta}>{meta}</p>}
-                {(email || linkedin) && (
+                {showContact && (email || linkedin) && (
                     <div className={styles.card_contact}>
                         <span className={styles.contact_label}>Get in Touch</span>
                         <div className={styles.icons}>
